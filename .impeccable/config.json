@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "createdAt": "2026-11-30T19:41:59.990Z",
+        "reason": "assistant decided: Tailwind preflight default mono stack for code/kbd elements; no element in the app uses a monospace face"
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Replica Bold is a licensed Lineto face supplied by the owner. Bold is the only weight shipped. */
+@font-face {
+  font-family: 'Replica';
+  src: url('./assets/fonts/Replica-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    background: #141216;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-obsidian font-sans text-bone antialiased;
+    min-height: 100dvh;
+    font-feature-settings: 'ss01';
+  }
+  ::selection {
+    background: #6d4dff;
+    color: #ffffff;
+  }
+  input,
+  textarea {
+    caret-color: #a897ff;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .font-display {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .label {
+    @apply mb-2 block text-[13px] font-medium text-stone;
+  }
+  .input {
+    @apply h-12 w-full rounded-field border border-ash bg-obsidian px-4 text-[15px] text-bone outline-none transition-colors placeholder:text-dim hover:border-dim focus:border-action-hi;
+  }
+  .btn {
+    @apply inline-flex h-12 select-none items-center justify-center gap-2 rounded-field px-5 text-[15px] font-medium transition-[background-color,border-color,color,transform] duration-press ease-motion active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100;
+  }
+  .btn-primary {
+    @apply bg-action text-white hover:bg-action-lo disabled:bg-graphite disabled:text-dim disabled:opacity-100 disabled:hover:bg-graphite;
+  }
+  .btn-outline {
+    @apply border border-ash text-bone hover:border-dim hover:bg-graphite;
+  }
+  .btn-soft {
+    @apply bg-graphite text-bone hover:bg-ash;
+  }
+  .btn-danger {
+    @apply border border-madder/50 text-madder hover:bg-madder/10;
+  }
+  .card {
+    @apply rounded-card border border-line bg-charcoal shadow-card;
+  }
+  /* The hero card's violet light field. */
+  .violet-field {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(129, 102, 255, 0.55) 0%, rgba(109, 77, 255, 0) 55%),
+      radial-gradient(90% 70% at 0% 100%, rgba(59, 44, 134, 0.9) 0%, rgba(33, 26, 64, 0) 70%),
+      #211a40;
+  }
+  .scroll-quiet {
+    scrollbar-width: thin;
+    scrollbar-color: #3a3343 transparent;
+  }
+  .scroll-quiet::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scroll-quiet::-webkit-scrollbar-thumb {
+    background: #3a3343;
+    border-radius: 8px;
+  }
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+ * Reduced motion: movement goes, fades stay. Keyframe entrances settle instantly, presses no longer
+ * scale, and colour or opacity transitions keep their short timing so state changes stay legible.
+ * Motion components follow the same rule through <MotionConfig reducedMotion="user"> in App.jsx.
+ * `.motion-full` on <html> (dev builds, `?motion=full`) previews full motion on a machine with the setting on.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-full) *,
+  html:not(.motion-full) *::before,
+  html:not(.motion-full) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  html:not(.motion-full) .btn:active {
+    transform: none !important;
+  }
+}

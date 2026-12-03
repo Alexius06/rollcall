@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+supabase/.temp
+supabase/.branches
+
+# 29 MB demo recording; regenerate with demo-video/record-demo.mjs
+demo-video/rollcall-demo.webm

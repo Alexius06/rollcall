@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T12:00:00Z",
+  "title": "Design System: RollCall",
+  "extensions": {
+    "colorMeta": {
+      "obsidian": { "role": "neutral", "displayName": "Plum Obsidian", "canonical": "#141216", "tonalRamp": ["#141216", "#1F1B24", "#2A2531", "#3A3343", "#998E96", "#B8AEB4", "#F3EFF7", "#F4F1FA"] },
+      "charcoal": { "role": "neutral", "displayName": "Charcoal Plum", "canonical": "#1F1B24", "tonalRamp": ["#141216", "#1F1B24", "#2A2531", "#3A3343", "#998E96", "#B8AEB4", "#F3EFF7", "#F4F1FA"] },
+      "graphite": { "role": "neutral", "displayName": "Graphite Plum", "canonical": "#2A2531", "tonalRamp": ["#141216", "#1F1B24", "#2A2531", "#3A3343", "#998E96", "#B8AEB4", "#F3EFF7", "#F4F1FA"] },
+      "ash": { "role": "neutral", "displayName": "Ash", "canonical": "#3A3343", "tonalRamp": ["#141216", "#1F1B24", "#2A2531", "#3A3343", "#998E96", "#B8AEB4", "#F3EFF7", "#F4F1FA"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#2B2631", "tonalRamp": ["#141216", "#1F1B24", "#2B2631", "#3A3343", "#998E96", "#B8AEB4", "#F3EFF7", "#F4F1FA"] },
+      "bone": { "role": "neutral", "displayName": "Bone", "canonical": "#F3EFF7", "tonalRamp": ["#141216", "#1F1B24", "#2A2531", "#3A3343", "#998E96", "#B8AEB4", "#F3EFF7", "#F4F1FA"] },
+      "stone": { "role": "neutral", "displayName": "Warm Stone", "canonical": "#B8AEB4", "tonalRamp": ["#141216", "#1F1B24", "#2A2531", "#3A3343", "#998E96", "#B8AEB4", "#F3EFF7", "#F4F1FA"] },
+      "dim": { "role": "neutral", "displayName": "Dim", "canonical": "#998E96", "tonalRamp": ["#141216", "#1F1B24", "#2A2531", "#3A3343", "#998E96", "#B8AEB4", "#F3EFF7", "#F4F1FA"] },
+      "action": { "role": "primary", "displayName": "Press Violet", "canonical": "#6D4DFF", "tonalRamp": ["#211A40", "#2B2160", "#3B2C86", "#5A3BE6", "#6D4DFF", "#8166FF", "#A897FF", "#D9D1FF"] },
+      "action-hi": { "role": "primary", "displayName": "Press Violet High", "canonical": "#8166FF", "tonalRamp": ["#211A40", "#2B2160", "#3B2C86", "#5A3BE6", "#6D4DFF", "#8166FF", "#A897FF", "#D9D1FF"] },
+      "action-lo": { "role": "primary", "displayName": "Press Violet Low", "canonical": "#5A3BE6", "tonalRamp": ["#211A40", "#2B2160", "#3B2C86", "#5A3BE6", "#6D4DFF", "#8166FF", "#A897FF", "#D9D1FF"] },
+      "iris-50": { "role": "primary", "displayName": "Iris 50", "canonical": "#EEEAFF", "tonalRamp": ["#211A40", "#2B2160", "#3B2C86", "#5A3BE6", "#6D4DFF", "#A897FF", "#D9D1FF", "#EEEAFF"] },
+      "iris-100": { "role": "primary", "displayName": "Iris 100", "canonical": "#D9D1FF", "tonalRamp": ["#211A40", "#2B2160", "#3B2C86", "#5A3BE6", "#6D4DFF", "#A897FF", "#D9D1FF", "#EEEAFF"] },
+      "iris-300": { "role": "primary", "displayName": "Iris 300 (focus)", "canonical": "#A897FF", "tonalRamp": ["#211A40", "#2B2160", "#3B2C86", "#5A3BE6", "#6D4DFF", "#A897FF", "#D9D1FF", "#EEEAFF"] },
+      "iris-700": { "role": "primary", "displayName": "Iris 700", "canonical": "#3B2C86", "tonalRamp": ["#211A40", "#2B2160", "#3B2C86", "#5A3BE6", "#6D4DFF", "#A897FF", "#D9D1FF", "#EEEAFF"] },
+      "iris-800": { "role": "primary", "displayName": "Iris 800", "canonical": "#2B2160", "tonalRamp": ["#211A40", "#2B2160", "#3B2C86", "#5A3BE6", "#6D4DFF", "#A897FF", "#D9D1FF", "#EEEAFF"] },
+      "iris-900": { "role": "primary", "displayName": "Iris 900 (field base)", "canonical": "#211A40", "tonalRamp": ["#211A40", "#2B2160", "#3B2C86", "#5A3BE6", "#6D4DFF", "#A897FF", "#D9D1FF", "#EEEAFF"] },
+      "verdant": { "role": "secondary", "displayName": "Verdant (verified)", "canonical": "#4CC38A", "tonalRamp": ["#0F2A1D", "#17402C", "#1F5A3D", "#2B7A53", "#3A9E6D", "#4CC38A", "#8FDBB4", "#D6F3E4"] },
+      "signal": { "role": "secondary", "displayName": "Signal Amber (live or waiting)", "canonical": "#F0B44C", "tonalRamp": ["#3A2A0E", "#573F14", "#7A581C", "#A57828", "#CE9636", "#F0B44C", "#F6D08E", "#FCEED3"] },
+      "madder": { "role": "secondary", "displayName": "Madder (rejected)", "canonical": "#F06A5D", "tonalRamp": ["#3D1512", "#5A1F1A", "#7E2B24", "#A73A31", "#CF5045", "#F06A5D", "#F6A39B", "#FCDCD8"] },
+      "parchment": { "role": "neutral", "displayName": "Projector Parchment", "canonical": "#F4F1FA", "tonalRamp": ["#17131D", "#2A2531", "#4A4352", "#776E7E", "#A69EAC", "#D3CDDA", "#EAE6F1", "#F4F1FA"] },
+      "ink": { "role": "neutral", "displayName": "Projector Ink", "canonical": "#17131D", "tonalRamp": ["#17131D", "#2A2531", "#4A4352", "#776E7E", "#A69EAC", "#D3CDDA", "#EAE6F1", "#F4F1FA"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (crushed)", "purpose": "Replica Bold 56px and up at -5px: clocks, headcounts, verdict distances, page titles." },
+      "headline": { "displayName": "Headline", "purpose": "Replica Bold 26px to 44px at -0.035em: sheet, drawer, room and section titles, counter values, the Check in label." },
+      "title": { "displayName": "Title", "purpose": "Geist 600 17px: session names on hero cards." },
+      "body": { "displayName": "Body", "purpose": "Geist 15px: form text, button labels, descriptions; 14px for secondary copy." },
+      "label": { "displayName": "Label", "purpose": "Geist 500 13px: field labels, status marks, table metadata." },
+      "caption": { "displayName": "Caption", "purpose": "Geist 500 12px: tab labels, stat terms, course-code chips." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 40px -24px rgba(0,0,0,0.8)", "purpose": "Cards and the Check in disc at rest." },
+      { "name": "phone-frame", "value": "0 40px 100px -40px rgba(0,0,0,0.9)", "purpose": "The 430px attendee frame on desktop only." },
+      { "name": "projector-plate", "value": "0 30px 80px -40px rgba(23,19,29,0.35)", "purpose": "White plates on the projector parchment sheet." },
+      { "name": "scrim", "value": "rgba(0,0,0,0.6) + backdrop-filter: blur(2px)", "purpose": "Behind sheets and drawers." }
+    ],
+    "motion": [
+      { "name": "ease-out-soft", "value": "cubic-bezier(.22,1,.36,1)", "purpose": "Default for entrances, sheets, the ring growing into the lens." },
+      { "name": "fade", "value": "fade .28s cubic-bezier(.22,1,.36,1) both", "purpose": "Cards and toasts appearing (4px rise)." },
+      { "name": "sheet", "value": "transform 300ms cubic-bezier(.22,1,.36,1)", "purpose": "Bottom sheets and right drawers sliding in." },
+      { "name": "tick", "value": "tick .35s cubic-bezier(.22,1,.36,1) both", "purpose": "Headcount number changes." },
+      { "name": "beacon", "value": "beacon 1.6s ease-out infinite", "purpose": "The live status glyph pulse." },
+      { "name": "ripple", "value": "ripple 2.4s cubic-bezier(.22,1,.36,1) infinite", "purpose": "The Check in disc when both locks are ready." },
+      { "name": "scan", "value": "scan 2.2s cubic-bezier(.45,0,.55,1) infinite alternate", "purpose": "The scan line inside the lens." },
+      { "name": "press", "value": "transform 150ms, scale(0.98) on :active", "purpose": "Every button press." },
+      { "name": "reduced-motion", "value": "durations 0.01ms, one iteration", "purpose": "prefers-reduced-motion collapses all animation and transitions." }
+    ],
+    "breakpoints": [
+      { "name": "phone-frame", "value": "430px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one violet press: New session, Done, Continue.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>New session</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border: 0; border-radius: 16px; background: #6D4DFF; color: #fff; font: 500 15px/1 'Geist Variable', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms, transform 150ms; } .ds-btn-primary:hover { background: #5A3BE6; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid #A897FF; outline-offset: 2px; } .ds-btn-primary:disabled { background: #2A2531; color: #998E96; cursor: not-allowed; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions beside a primary: View history, Projector mode.",
+      "html": "<button class=\"ds-btn-outline\">View history</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border: 1px solid #3A3343; border-radius: 16px; background: transparent; color: #F3EFF7; font: 500 15px/1 'Geist Variable', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms, border-color 150ms, transform 150ms; } .ds-btn-outline:hover { border-color: #998E96; background: #2A2531; } .ds-btn-outline:active { transform: scale(0.98); } .ds-btn-outline:focus-visible { outline: 2px solid #A897FF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Obsidian well with a stone label; violet border and ring on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">University email</span><input class=\"ds-input\" placeholder=\"vug/...@veritas.edu.ng\" /></label>",
+      "css": ".ds-field { display: block; width: 320px; } .ds-field-label { display: block; margin-bottom: 8px; font: 500 13px/1.3 'Geist Variable', ui-sans-serif, sans-serif; color: #B8AEB4; } .ds-input { box-sizing: border-box; width: 100%; height: 48px; padding: 0 16px; border: 1px solid #3A3343; border-radius: 16px; background: #141216; color: #F3EFF7; caret-color: #A897FF; font: 400 15px 'Geist Variable', ui-sans-serif, sans-serif; outline: none; transition: border-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: #998E96; } .ds-input:hover { border-color: #998E96; } .ds-input:focus { border-color: #8166FF; box-shadow: 0 0 0 2px rgba(109,77,255,0.3); }"
+    },
+    {
+      "name": "Status Mark",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Round glyph plus a word; colour follows the Three Verdicts Rule.",
+      "html": "<div class=\"ds-status-row\"><span class=\"ds-status ds-verified\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"5\" fill=\"currentColor\"/></svg>Verified</span><span class=\"ds-status ds-pending\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M5 0.6a4.4 4.4 0 0 0 0 8.8z\" fill=\"currentColor\"/></svg>Awaiting review</span><span class=\"ds-status ds-rejected\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M2 8 8 2\" stroke=\"currentColor\" stroke-width=\"1.2\"/></svg>Rejected</span><span class=\"ds-status ds-pill ds-live\"><span class=\"ds-dot\"></span>Live now</span></div>",
+      "css": ".ds-status-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 16px; background: #211A40; border-radius: 16px; } .ds-status { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font: 500 13px/1 'Geist Variable', ui-sans-serif, sans-serif; } .ds-verified { color: #4CC38A; } .ds-pending, .ds-live { color: #F0B44C; } .ds-rejected { color: #F06A5D; } .ds-pill { height: 32px; padding: 0 12px; border-radius: 9999px; background: rgba(0,0,0,0.25); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); backdrop-filter: blur(4px); } .ds-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: ds-beacon 1.6s ease-out infinite; } @keyframes ds-beacon { 0% { box-shadow: 0 0 0 0 rgba(240,180,76,0.7); } 100% { box-shadow: 0 0 0 8px rgba(240,180,76,0); } } @media (prefers-reduced-motion: reduce) { .ds-dot { animation: none; } }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "nav",
+      "refersTo": "segmented-option-active",
+      "description": "Round filter and view switch; the selected option fills bone.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-seg-opt\" aria-checked=\"true\">All</button><button class=\"ds-seg-opt\">Live</button><button class=\"ds-seg-opt\">Scheduled</button><button class=\"ds-seg-opt\">Closed</button></div>",
+      "css": ".ds-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 9999px; background: #141216; box-shadow: inset 0 0 0 1px #2B2631; } .ds-seg-opt { height: 40px; padding: 0 16px; border: 0; border-radius: 9999px; background: transparent; color: #B8AEB4; font: 500 14px/1 'Geist Variable', ui-sans-serif, sans-serif; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-seg-opt:hover { background: #2A2531; color: #F3EFF7; } .ds-seg-opt[aria-checked=\"true\"] { background: #F3EFF7; color: #141216; } .ds-seg-opt:focus-visible { outline: 2px solid #A897FF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Charcoal card one tonal step above the ground, hairline border, soft drop.",
+      "html": "<section class=\"ds-card\"><h3 class=\"ds-card-title\">Sessions</h3><p class=\"ds-card-body\">Start a scheduled session from the list below when class begins.</p></section>",
+      "css": ".ds-card { width: 340px; padding: 24px; border: 1px solid #2B2631; border-radius: 24px; background: #1F1B24; color: #F3EFF7; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 40px -24px rgba(0,0,0,0.8); } .ds-card-title { margin: 0; font: 700 28px/1 Replica, 'Geist Variable', sans-serif; letter-spacing: -0.035em; } .ds-card-body { margin: 8px 0 0; font: 400 14px/1.6 'Geist Variable', sans-serif; color: #B8AEB4; }"
+    },
+    {
+      "name": "Violet Hero Session Card",
+      "kind": "card",
+      "refersTo": "hero-card",
+      "description": "The one light field per screen: status pill, crushed clock, session line, stat row, excuse pill.",
+      "html": "<section class=\"ds-hero\"><span class=\"ds-hero-pill\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/></svg>Not checked in</span><p class=\"ds-hero-clock\"><span>09:41</span><small>AM</small></p><p class=\"ds-hero-line\">Distributed Systems, week 7 · Lecture Hall 2</p><dl class=\"ds-hero-stats\"><div><dt>Starts</dt><dd>09:30</dd></div><div><dt>GPS</dt><dd><i class=\"ok\"></i>±6 m</dd></div><div><dt>Beacon</dt><dd class=\"wait\"><i></i>Listening</dd></div></dl><button class=\"ds-hero-excuse\">Class excuse</button></section>",
+      "css": ".ds-hero { width: 360px; padding: 20px; border-radius: 24px; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); background: radial-gradient(120% 90% at 100% 0%, rgba(129,102,255,0.55) 0%, rgba(109,77,255,0) 55%), radial-gradient(90% 70% at 0% 100%, rgba(59,44,134,0.9) 0%, rgba(33,26,64,0) 70%), #211A40; font-family: 'Geist Variable', ui-sans-serif, sans-serif; } .ds-hero-pill { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 9999px; background: rgba(0,0,0,0.25); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); color: #D9D1FF; font: 500 13px/1 'Geist Variable', sans-serif; } .ds-hero-clock { display: flex; align-items: baseline; margin: 20px 0 0; font-family: Replica, 'Geist Variable', sans-serif; font-weight: 700; line-height: 0.82; font-variant-numeric: tabular-nums; } .ds-hero-clock span { font-size: 76px; letter-spacing: -5px; } .ds-hero-clock small { margin-left: 8px; font-size: 22px; letter-spacing: -0.035em; color: #D9D1FF; } .ds-hero-line { margin: 12px 0 0; font-size: 14px; color: #D9D1FF; } .ds-hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 20px 0 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); } .ds-hero-stats div { padding: 0 12px; border-left: 1px solid rgba(255,255,255,0.15); } .ds-hero-stats div:first-child { padding-left: 0; border-left: 0; } .ds-hero-stats dt { font-size: 12px; color: rgba(217,209,255,0.8); } .ds-hero-stats dd { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: 15px; font-weight: 600; } .ds-hero-stats dd.wait { color: #F0B44C; } .ds-hero-stats i { width: 6px; height: 6px; border-radius: 50%; background: #F0B44C; } .ds-hero-stats i.ok { background: #4CC38A; } .ds-hero-excuse { width: 100%; height: 48px; margin-top: 20px; border: 1px solid rgba(255,255,255,0.2); border-radius: 9999px; background: rgba(0,0,0,0.15); color: #fff; font: 600 14px/1 'Geist Variable', sans-serif; cursor: pointer; transition: background-color 150ms; } .ds-hero-excuse:hover { background: rgba(0,0,0,0.3); } .ds-hero-excuse:focus-visible { outline: 2px solid #A897FF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Check-in Ring",
+      "kind": "custom",
+      "refersTo": "checkin-disc",
+      "description": "Concentric target with GPS and beacon arcs around the violet Check in disc; the centre becomes the lens while scanning and a verdant verdict disc once checked in.",
+      "html": "<div class=\"ds-ring\"><svg viewBox=\"0 0 300 300\" class=\"ds-ring-svg\"><circle cx=\"150\" cy=\"150\" r=\"116\" fill=\"#6D4DFF\" fill-opacity=\".07\"/><circle cx=\"150\" cy=\"150\" r=\"94\" fill=\"#6D4DFF\" fill-opacity=\".12\"/><circle cx=\"150\" cy=\"150\" r=\"132\" fill=\"none\" stroke=\"#2B2631\" stroke-width=\"6\"/><path d=\"M136.2 281.3 A132 132 0 0 1 136.2 18.7\" fill=\"none\" stroke=\"#8166FF\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M163.8 18.7 A132 132 0 0 1 163.8 281.3\" fill=\"none\" stroke=\"#F0B44C\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-dasharray=\"2 9\"/></svg><button class=\"ds-ring-disc\">Check<br/>in</button></div>",
+      "css": ".ds-ring { position: relative; width: 288px; height: 288px; } .ds-ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; } .ds-ring-disc { position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: #6D4DFF; color: #fff; font: 700 28px/0.9 Replica, 'Geist Variable', sans-serif; letter-spacing: -0.035em; cursor: pointer; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 40px -24px rgba(0,0,0,0.8); transition: background-color 150ms, transform 150ms; } .ds-ring-disc:hover { background: #5A3BE6; } .ds-ring-disc:active { transform: translate(-50%, -50%) scale(0.97); } .ds-ring-disc:focus-visible { outline: 2px solid #A897FF; outline-offset: 4px; }"
+    },
+    {
+      "name": "Verdict Disc",
+      "kind": "custom",
+      "refersTo": "verdict-disc",
+      "description": "The ring centre after a verified check-in: time and distance on verdant.",
+      "html": "<div class=\"ds-verdict\" role=\"status\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><strong>In 09:42</strong><span>8 m from the room</span></div>",
+      "css": ".ds-verdict { display: grid; place-items: center; align-content: center; gap: 4px; width: 150px; height: 150px; border-radius: 50%; background: #4CC38A; color: #141216; text-align: center; } .ds-verdict strong { font: 700 26px/1 Replica, 'Geist Variable', sans-serif; letter-spacing: -0.035em; } .ds-verdict span { font: 600 13px/1.2 'Geist Variable', sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Friendly Witness",
+    "overview": "A consumer app that happens to be rigorous. The ground is a warm plum-black, cards sit one tonal step above it with soft 24px corners and hairline borders, and the words are plain. Nothing looks like an admin dashboard and nothing opens on a raw camera viewfinder: the student sees the time, the session and both sensor locks, presses one large ring, and gets a verdict with the distance behind it. The host sees what is live, opens the room, projects the code and clears the review queue.\n\nOne saturated violet carries the whole interactive layer. It marks what you can press and which control is selected, and nothing else gets to borrow it. Status has its own vocabulary (amber for live or waiting, verdant for verified, madder for rejected), always as a round glyph next to a word. Big numbers (clocks, headcounts, distances, page titles) are set in Replica Bold, crushed tight; everything you read is Geist.\n\nDensity is relaxed on the phone (one hero card, one ring, a two-tab bar) and moderate on the desktop console (a 264px rail, a hero card, one filterable table card). The projected room is the one place the world flips to light: dark ink on a pale lavender sheet, because projectors wash out dark interfaces.",
+    "keyCharacteristics": [
+      "Warm plum-black ground, tonal card steps, hairline borders; depth from tone first, shadow second.",
+      "One violet (#6D4DFF) for pressable things and the selected control state.",
+      "Round status glyph plus a word, every time.",
+      "Replica Bold crushed to -5px on display sizes; Geist Variable with `ss01` for all reading text.",
+      "A violet light field only behind hero cards.",
+      "Projector mode inverts to ink on parchment."
+    ],
+    "rules": [
+      { "name": "The Pressable Violet Rule", "body": "Action violet appears only on things you can press and on the selected or active state of a control. Status, data and decoration never use it.", "section": "colors" },
+      { "name": "The Three Verdicts Rule", "body": "Amber means live or waiting, verdant means verified or approved, madder means rejected. Neutral states (excused, paused, closed, scheduled, not checked in) stay in bone or stone. No status is ever expressed by colour alone.", "section": "colors" },
+      { "name": "The One Light Field Rule", "body": "The violet light field (two radial violet glows over iris-900) is reserved for hero cards: the attendee session card, the console's Live now card, and the auth statement panel. One per screen.", "section": "colors" },
+      { "name": "The Crush Threshold Rule", "body": "Display type at 56px and above takes -5px tracking (`crush`), the owner's pin. Below 56px Replica takes -0.035em (`display`). Never apply -5px to smaller sizes; the letters collide.", "section": "typography" },
+      { "name": "The Two Voices Rule", "body": "Replica is for numbers and titles you glance at; Geist is for anything you read. Replica never sets a sentence of body copy.", "section": "typography" },
+      { "name": "The Tonal Step Rule", "body": "Lift a surface by moving one step up the neutral ladder (obsidian to charcoal to graphite), not by adding a bigger shadow.", "section": "elevation" },
+      { "name": "The Projector Paper Rule", "body": "Anything projected inverts to projector ink on parchment with white plates; the dark world never goes on the wall.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep action violet (#6D4DFF) for buttons, the Check in disc and the selected control state only.",
+      "Do pair every status with a round glyph and a word through the Status Mark.",
+      "Do set Replica Bold at -5px for display sizes of 56px and up, and at -0.035em below.",
+      "Do lift surfaces by one tonal step (obsidian, charcoal, graphite) with hairline borders before reaching for shadow.",
+      "Do keep the violet light field on hero cards only, one per screen.",
+      "Do invert anything projected to ink (#17131D) on parchment (#F4F1FA).",
+      "Do keep mobile actions in the thumb zone with touch targets of at least 44px.",
+      "Do show the evidence behind a verdict: the distance in display type, the limit on a bar."
+    ],
+    "donts": [
+      "Don't use violet for status, charts, counts or decoration.",
+      "Don't let colour alone carry a status.",
+      "Don't apply -5px tracking below 56px or set body copy in Replica.",
+      "Don't use cool slate or zinc greys; the neutrals are warm plum.",
+      "Don't project the dark interface.",
+      "Don't spread the violet light field onto ordinary cards.",
+      "Don't make primary buttons fully round; pills are for status, segmented controls, search and secondary actions."
+    ]
+  }
+}

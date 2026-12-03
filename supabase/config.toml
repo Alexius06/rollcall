@@ -1,0 +1,21 @@
+# Supabase CLI settings for RollCall. `supabase link --project-ref <ref>` fills in the project.
+project_id = "rollcall"
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+
+[auth.email]
+# Students sign in with a 6-digit code sent to their university inbox.
+enable_signup = true
+otp_length = 6
+otp_expiry = 3600
+
+# The Edge Functions are plain JavaScript (the project avoids TypeScript).
+[functions.check-in]
+entrypoint = "./functions/check-in/index.js"
+verify_jwt = true
+
+[functions.room-token]
+entrypoint = "./functions/room-token/index.js"
+verify_jwt = true
