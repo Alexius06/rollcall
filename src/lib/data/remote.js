@@ -183,6 +183,15 @@ export function subscribe(reload) {
 /* Send: one action -> the matching write                              */
 /* ------------------------------------------------------------------ */
 
+/** ICT: one student's pass, to check before resetting it (RLS lets ICT read students). */
+export async function lookupStudent(matric) {
+  const { data, error } = await supabase.from('students').select('matric, name, email, bound_at, moved_at, reset_at, device_hash').eq('matric', matric).maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  const ms = (t) => (t ? new Date(t).getTime() : null);
+  return { matric: data.matric, name: data.name, contact: data.email, hasPhone: !!data.device_hash, boundAt: ms(data.bound_at), movedAt: ms(data.moved_at), resetAt: ms(data.reset_at) };
+}
+
 const rpc = async (fn, args) => must(await supabase.rpc(fn, args));
 
 export async function send(a) {
@@ -193,6 +202,9 @@ export async function send(a) {
     }
     case 'staff/update':
       return must(await supabase.from('staff').update(a.patch).eq('id', a.id));
+
+    case 'pass/reset':
+      return rpc('reset_pass', { p_matric: a.matric });
 
     case 'enrol/mine':
       return rpc('set_my_courses', { p_codes: a.codes });

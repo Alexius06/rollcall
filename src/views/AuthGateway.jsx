@@ -555,9 +555,8 @@ function CodeStep({ email, onBack, onVerified }) {
   const ready = /^\d{6}$/.test(code);
 
   async function submit(e) {
-    e?.preventDefault();
-    const oneTap = step === 'returning' && !!student && isEmail(mailTo);
-    if (!ready && !oneTap) return;
+    e.preventDefault();
+    if (!ready) return;
     setBusy(true);
     setError('');
     try {
@@ -616,9 +615,8 @@ function HostForm({ staff, onDone }) {
   const ready = /\S+@\S+\.\S+/.test(address) && password.length >= 8;
 
   async function submit(e) {
-    e?.preventDefault();
-    const oneTap = step === 'returning' && !!student && isEmail(mailTo);
-    if (!ready && !oneTap) return;
+    e.preventDefault();
+    if (!ready) return;
     setError('');
     setInfo('');
     setBusy(true);

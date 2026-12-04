@@ -235,6 +235,7 @@ export default function App() {
         joinRequests={state.joinRequests}
         enrolments={state.enrolments ?? []}
         excuses={state.excuses}
+        passes={state.passes ?? []}
         dispatch={dispatch}
         onSignOut={signOut}
       />

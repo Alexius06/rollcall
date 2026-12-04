@@ -12,6 +12,7 @@ import { useClock } from '../lib/hooks.js';
 import { cn } from '../lib/cn.js';
 import { Reveal } from '../components/ui/Reveal.jsx';
 import { ImportPanel } from './ImportPanel.jsx';
+import { PassReset } from './PassReset.jsx';
 import { departmentOptions } from '../lib/departments.js';
 
 /**
@@ -19,7 +20,7 @@ import { departmentOptions } from '../lib/departments.js';
  * add their own courses; ICT can add, reassign and remove), settles co-lecturer requests when the
  * course's lecturers don't, and has the final say on removing an attendance record.
  */
-export default function Oversight({ user, staff, courses, events, logs, timetable, joinRequests = [], enrolments = [], excuses = [], dispatch, onSignOut }) {
+export default function Oversight({ user, staff, courses, events, logs, timetable, joinRequests = [], enrolments = [], excuses = [], passes = [], dispatch, onSignOut }) {
   const now = useClock();
   const [tab, setTab] = useState('requests');
   const [exporting, setExporting] = useState(null);
@@ -64,6 +65,7 @@ export default function Oversight({ user, staff, courses, events, logs, timetabl
                 { value: 'joins', label: `Co-lecturers ${joinsOpen.length}` },
                 { value: 'courses', label: `Courses ${courses.length}` },
                 { value: 'staff', label: `Staff ${staff.length}` },
+                { value: 'passes', label: 'Student passes' },
                 { value: 'import', label: 'Import' },
               ]}
             />
@@ -75,6 +77,7 @@ export default function Oversight({ user, staff, courses, events, logs, timetabl
           {tab === 'joins' && <Joins rows={joinRequests} courses={courses} staff={staff} dispatch={dispatch} />}
           {tab === 'courses' && <Courses staff={staff} courses={courses} events={events} logs={logs} timetable={timetable} dispatch={dispatch} onExport={(c) => setExporting(c?.code ?? 'all')} onDelete={setDeleting} />}
           {tab === 'staff' && <Staff staff={staff} courses={courses} me={user} dispatch={dispatch} />}
+          {tab === 'passes' && <PassReset passes={passes} dispatch={dispatch} />}
           {tab === 'import' && <ImportPanel courses={courses} staff={staff} enrolments={enrolments} dispatch={dispatch} />}
         </Reveal>
       </main>

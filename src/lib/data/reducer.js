@@ -39,6 +39,11 @@ export function reducer(state, a) {
       return { ...state, passes: state.passes.map((p) => (p.matric === a.pass.matric ? { ...p, device: a.pass.device, movedAt: a.ts } : p)) };
     }
 
+    case 'pass/reset':
+      // ICT only: the pass lets go of its email and phone; the student claims it again at next sign-in.
+      if (a.by?.role !== 'ict') return state;
+      return { ...state, passes: (state.passes ?? []).filter((p) => p.matric !== a.matric) };
+
     /* ---------------- Enrolment (who is expected at which course's classes) ---------------- */
     case 'enrol/mine': {
       // A student replaces the courses from their own course form. Lecturer and registry rows stay.

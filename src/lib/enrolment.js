@@ -64,6 +64,13 @@ export async function sniffFile(file) {
 }
 
 const MATRIC_IN_TEXT = /VUG\s*[/\\|]\s*([A-Z]{3})\s*[/\\|]\s*(\d{2})\s*[/\\|]\s*(\d{3,5})/;
+/** A matric number from what ICT types: "VUG/SEN/22/7311", "vugsen227311", or either address form. */
+export function matricFrom(text) {
+  const up = String(text ?? '').toUpperCase();
+  const m = up.match(MATRIC_IN_TEXT) ?? up.match(/VUG([A-Z]{3})(\d{2})(\d{3,5})(?!\d)/);
+  return m ? `VUG/${m[1]}/${m[2]}/${m[3]}` : null;
+}
+
 // "CSC 412", "CSC412", "CSC-412". Not followed by another digit, so phone numbers and years don't match.
 const CODE_IN_TEXT = /(?<![A-Z])([A-Z]{3})\s?[-–]?\s?(\d{3})(?!\d)/g;
 
