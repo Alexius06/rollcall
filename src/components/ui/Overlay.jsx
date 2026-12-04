@@ -4,6 +4,9 @@ import { X } from 'lucide-react';
 import { DURATION, EASE, SHEET_DISMISS, SPRING, TRAVEL } from '../../lib/motion.js';
 import { cn } from '../../lib/cn.js';
 
+/** Open overlays, newest last: Escape only closes the top one. */
+const OPEN = [];
+
 const FOCUSABLE =
   'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
@@ -34,6 +37,26 @@ function Panel({ onClose, side, title, description, children, position = 'fixed'
   const titleId = useId();
   const drag = useDragControls();
   const sheet = side === 'bottom';
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // Escape closes the topmost open overlay wherever focus is (it can fall to <body> when the
+  // focused row is removed, so the panel's own onKeyDown would never see the key).
+  useEffect(() => {
+    const me = {};
+    OPEN.push(me);
+    function onEscape(e) {
+      if (e.key !== 'Escape' || OPEN[OPEN.length - 1] !== me) return;
+      if (panel.current?.contains(e.target)) return; // handled by onKeyDown below
+      e.stopPropagation();
+      onCloseRef.current();
+    }
+    window.addEventListener('keydown', onEscape, true);
+    return () => {
+      window.removeEventListener('keydown', onEscape, true);
+      OPEN.splice(OPEN.indexOf(me), 1);
+    };
+  }, []);
 
   useEffect(() => {
     panel.current?.focus();

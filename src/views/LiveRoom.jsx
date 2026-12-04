@@ -110,7 +110,7 @@ export default function LiveRoom({ event, logs = [], flags = [], onDecideFlag, e
               {!canProject && (
                 <p id="projector-hint" className="mt-1 text-right text-[12px] text-dim">
                   {display.supported ? 'Connect a projector to turn this on' : 'Needs Chrome or Edge to detect a projector'}
-                  {import.meta.env.DEV && (
+                  {import.meta.env.DEV && BACKEND === 'local' && (
                     <>
                       {' · '}
                       <button type="button" onClick={() => display.setSimulated(true)} className="underline underline-offset-2 hover:text-bone">

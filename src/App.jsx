@@ -103,12 +103,16 @@ export default function App() {
     setView('auth');
   }
 
-  // Headcounts are counted from the attendance records, never typed in.
+  // Headcounts are counted from the attendance records, never typed in. With Supabase, "of N registered"
+  // is the course's student list (enrolments), the same list the lecturer sees under Courses > Students;
+  // local mode keeps the demo's stored figures so the simulated room has someone to wait for.
   const events = useMemo(() => {
     const counts = {};
     for (const l of state.logs) if (COUNTS.has(l.status)) counts[l.eventId] = (counts[l.eventId] ?? 0) + 1;
-    return state.events.map((e) => ({ ...e, checkedIn: counts[e.id] ?? 0 }));
-  }, [state.events, state.logs]);
+    const listed = {};
+    if (BACKEND === 'supabase') for (const r of state.enrolments ?? []) listed[r.code] = (listed[r.code] ?? 0) + 1;
+    return state.events.map((e) => ({ ...e, checkedIn: counts[e.id] ?? 0, capacity: BACKEND === 'supabase' ? listed[e.code] ?? 0 : e.capacity }));
+  }, [state.events, state.logs, state.enrolments]);
 
   // A deactivated staff account loses access at once.
   const staffRecord = session && session.role !== 'student' ? state.staff.find((s) => s.id === session.user.id) : null;
