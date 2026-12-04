@@ -9,7 +9,7 @@ import { deviceHash, deviceId } from '../device.js';
  * (see reducer.js) to table writes and the SQL functions in supabase/migrations.
  *
  * Row-level security decides what each user can load or change; this file never relies on the
- * browser to enforce a rule. Not yet run against a live project: test it when the project exists.
+ * browser to enforce a rule.
  */
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
 
@@ -95,6 +95,17 @@ export async function currentSession() {
 
 export const signOut = () => supabase.auth.signOut();
 
+/** An invite or reset link signs the person in as the client starts. True once that session exists. */
+export async function linkSignedIn() {
+  const { data } = await supabase.auth.getSession();
+  return Boolean(data.session);
+}
+
+export async function setNewPassword(password) {
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) throw new Error(error.code === 'same_password' ? 'That’s your current password. Pick a new one.' : error.code === 'weak_password' ? 'That password is too easy to guess. Try a longer one.' : 'Couldn’t save the password. Try again.');
+}
+
 /* ------------------------------------------------------------------ */
 /* Load: everything this user may see, in the app's shapes             */
 /* ------------------------------------------------------------------ */
@@ -144,9 +155,21 @@ export function subscribe(reload) {
   for (const table of ['attendance', 'checkin_flags', 'sessions', 'excuses', 'join_requests', 'course_lecturers', 'enrolments']) {
     channel.on('postgres_changes', { event: '*', schema: 'public', table }, soon);
   }
-  channel.subscribe();
+  // A phone that slept or lost signal misses changes while it was away: catch up when the socket
+  // rejoins and when the page is opened again.
+  let joined = false;
+  channel.subscribe((status) => {
+    if (status !== 'SUBSCRIBED') return;
+    if (joined) soon();
+    joined = true;
+  });
+  const onVisible = () => document.visibilityState === 'visible' && soon();
+  document.addEventListener('visibilitychange', onVisible);
+  window.addEventListener('online', soon);
   return () => {
     clearTimeout(t);
+    document.removeEventListener('visibilitychange', onVisible);
+    window.removeEventListener('online', soon);
     supabase.removeChannel(channel);
   };
 }

@@ -272,7 +272,7 @@ function ScanView({ user, current, phase, gps, checkedIn, notice, records, onSca
           </p>
           <p className="mt-0.5 text-[13px] text-stone">{`${DAYS[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}`}</p>
         </div>
-        <div role="img" className="ml-auto pl-2" title="Attendance this semester" aria-label={`Attendance this semester: ${attendancePct(records)} percent`}>
+        <div role="img" className="ml-auto pl-2" title="Attendance this semester" aria-label={attendancePct(records) == null ? "No classes yet this semester" : `Attendance this semester: ${attendancePct(records)} percent`}>
           <AttendanceDial pct={attendancePct(records)} size="sm" />
         </div>
       </Reveal>
@@ -752,7 +752,7 @@ function HistoryView({ records, courseCount, onCourses, onSignOut }) {
         <div className="mt-5 flex items-center gap-4 rounded-card bg-charcoal p-4 ring-1 ring-inset ring-line">
           <AttendanceDial pct={pct} />
           <p className="text-[14px] leading-snug text-stone">
-            <span className="block text-[17px] font-semibold text-bone">{attended} of {own.length} sessions</span>
+            <span className="block text-[17px] font-semibold text-bone">{attended} of {own.length} {own.length === 1 ? 'session' : 'sessions'}</span>
             attended or excused this semester. Missed classes count too.
           </p>
         </div>
@@ -773,8 +773,17 @@ function HistoryView({ records, courseCount, onCourses, onSignOut }) {
       <ul className="scroll-quiet min-h-0 flex-1 space-y-2.5 overflow-y-auto px-4 pb-6">
         {filtered.length === 0 && (
           <li className="px-6 py-16 text-center">
-            <p className="font-display text-[28px] tracking-display">No records found</p>
-            <p className="mt-2 text-[14px] text-stone">Nothing matches “{query.trim()}”. Try a course code like CSC 412.</p>
+            {query.trim() ? (
+              <>
+                <p className="font-display text-[28px] tracking-display">No records found</p>
+                <p className="mt-2 text-[14px] text-stone">Nothing matches “{query.trim()}”. Try a course code like CSC 412.</p>
+              </>
+            ) : (
+              <>
+                <p className="font-display text-[28px] tracking-display">No classes yet</p>
+                <p className="mt-2 text-[14px] text-stone">Your classes show here once your lecturers start them on RollCall.</p>
+              </>
+            )}
           </li>
         )}
         {filtered.map((r, idx) => (
@@ -810,7 +819,7 @@ const ATTENDED = new Set(['verified', 'approved', 'excused']);
 /** Share of this student's session records that count as attended. Excuse requests are not sessions. */
 function attendancePct(records) {
   const own = records.filter((r) => r.kind === 'record');
-  if (!own.length) return 100;
+  if (!own.length) return null; // no classes yet: nothing to score
   return Math.round((own.filter((r) => ATTENDED.has(r.status)).length / own.length) * 100);
 }
 
@@ -823,11 +832,11 @@ function AttendanceDial({ pct, size = 'md' }) {
     <span className={cn('relative grid shrink-0 place-items-center', sm ? 'h-[54px] w-[54px]' : 'h-[72px] w-[72px]')} aria-hidden={sm}>
       <svg viewBox="0 0 64 64" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
         <circle cx="32" cy="32" r={r} fill="none" stroke="#2B2631" strokeWidth="3.5" />
-        <circle cx="32" cy="32" r={r} fill="none" stroke="#F3EFF7" strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${(pct / 100) * C} ${C}`} />
+        {pct != null && <circle cx="32" cy="32" r={r} fill="none" stroke="#F3EFF7" strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${(pct / 100) * C} ${C}`} />}
       </svg>
       <span className={cn('flex items-baseline font-semibold tabular-nums leading-none', sm ? 'text-[13px]' : 'text-[18px]')}>
-        {pct}
-        <span className={cn('ml-px font-medium text-stone', sm ? 'text-[9px]' : 'text-[12px]')}>%</span>
+        {pct ?? '—'}
+        {pct != null && <span className={cn('ml-px font-medium text-stone', sm ? 'text-[9px]' : 'text-[12px]')}>%</span>}
       </span>
     </span>
   );

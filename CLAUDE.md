@@ -33,7 +33,7 @@ University event attendance system. Front end only so far: every backend piece i
 - Course form (`src/views/CourseForm.jsx`): opens on a student's first visit with no courses. Read on the phone (pdf.js for portal PDFs, tesseract.js OCR for photos or scanned PDFs, both lazy-loaded); file type is checked by its first bytes; the form's matric must match the student's; only confirmed codes are sent (`set_my_courses()`), never the file.
 - ICT Import tab (`src/views/ImportPanel.jsx`, `src/lib/csv.js`): CSV of courses + lecturer emails (`import_catalogue()`: adds missing staff as lecturers, adds courses, links lecturers, removes nothing) and of registrations (`import_enrolments()`). Previewed before saving. Staff directory has search + department filter; departments come from `src/lib/departments.js` plus any already used, with "Another department…".
 - Lecturers manage each course's list from Courses > Students (paste matric numbers, remove wrong entries).
-- Security rules (0006): staff rows link to an auth user only after the email is confirmed; password self-sign-ups are refused (staff are invited, students use codes); a closed session can't be reopened and a session with records can only be deleted by ICT; student names are letters only (tone marks allowed) on the server too; one open review flag per student per session, three tries in all; CSV export cells starting with = + - @ are prefixed with ' (formula injection).
+- Security rules (0006): staff rows link to an auth user only after the email is confirmed; no account may arrive already confirmed without an invite (0008; staff are invited, students use codes); a closed session can't be reopened and a session with records can only be deleted by ICT; student names are letters only (tone marks allowed) on the server too; one open review flag per student per session, three tries in all; CSV export cells starting with = + - @ are prefixed with ' (formula injection).
 - Setup: SUPABASE.md.
 
 ## Check-in (real)
@@ -44,7 +44,7 @@ University event attendance system. Front end only so far: every backend piece i
 
 ## Still simulated
 1. `src/lib/roomFeed.js` `useRoomFeed`: simulated arrivals and flags (local mode only; off with Supabase)
-2. `src/lib/hooks.js` demo clock -> `new Date()`
+2. `src/lib/hooks.js` demo clock: local mode only (13 Oct 2026 09:04); real time with Supabase
 BLE was dropped from check-in (no Web Bluetooth on iOS Safari); the phone-bound pass replaces it as the third check.
 
 ## Figma workflow (planned)

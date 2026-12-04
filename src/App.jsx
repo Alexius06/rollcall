@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import AuthGateway from './views/AuthGateway.jsx';
+import SetPassword from './views/SetPassword.jsx';
 import { deviceId } from './lib/device.js';
 import HostConsole from './views/HostConsole.jsx';
 import LiveRoom from './views/LiveRoom.jsx';
@@ -46,7 +47,21 @@ const readSession = () => {
   }
 };
 
+/**
+ * Supabase invite and reset links arrive as #access_token=...&type=invite|recovery (or #error=... when
+ * the link is spent). Read it before the Supabase client consumes the hash.
+ */
+const LINK = (() => {
+  if (BACKEND !== 'supabase') return null;
+  const h = new URLSearchParams(window.location.hash.slice(1));
+  const type = h.get('type');
+  if (type === 'invite' || type === 'recovery') return { kind: type };
+  if (h.get('error')) return { kind: 'recovery', expired: true };
+  return null;
+})();
+
 export default function App() {
+  const [link, setLink] = useState(LINK);
   const [session, setSession] = useState(readSession); // { role, user }
   const [view, setView] = useState(() => (session ? HOME[session.role] : 'auth'));
   const [roomId, setRoomId] = useState(null);
@@ -62,7 +77,7 @@ export default function App() {
 
   // Supabase keeps its own session: pick it up after a reload.
   useEffect(() => {
-    if (BACKEND !== 'supabase' || session) return;
+    if (BACKEND !== 'supabase' || session || LINK) return;
     import('./lib/data/remote.js')
       .then((mod) => mod.currentSession())
       .then((s) => s && signIn(s))
@@ -162,7 +177,27 @@ export default function App() {
 
   let screen;
   let screenKey = current;
-  if (current === 'auth' || !session) {
+  if (link && !session) {
+    screenKey = 'set-password';
+    const leave = () => {
+      window.history.replaceState(null, '', window.location.pathname);
+      setLink(null);
+    };
+    screen = (
+      <SetPassword
+        kind={link.kind}
+        expired={link.expired}
+        onDone={(s) => {
+          leave();
+          if (s) signIn(s);
+        }}
+        onCancel={() => {
+          signOutEverywhere();
+          leave();
+        }}
+      />
+    );
+  } else if (current === 'auth' || !session) {
     screenKey = 'auth';
     screen = <AuthGateway staff={state.staff} logs={state.logs} passes={state.passes ?? []} onPass={dispatch} notice={notice} onSignIn={signIn} onResetDemo={resetDemo} />;
   } else if (status === 'loading') {
