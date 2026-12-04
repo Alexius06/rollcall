@@ -14,15 +14,14 @@ export const MOVE_EVERY_DAYS = 7;
 const DAY = 24 * 60 * 60 * 1000;
 
 /** "adaeze.o@gmail.com" -> "ad•••@gmail.com" */
-export const maskEmail = (e) => e.replace(/^(.{1,2}).*(@.*)$/, '$1•••$2');
 
 /**
  * What signing in on this phone would do.
- * new | ok | other-phone (canMoveAt: ms, 0 = now) | phone-taken | matric-taken (hint) | contact-taken
+ * new | ok | other-phone (canMoveAt: ms, 0 = now) | phone-taken | matric-taken | contact-taken
  */
 export function passCheck(passes = [], { matric, contact, device }, now = Date.now()) {
   const mine = passes.find((p) => p.matric === matric);
-  if (mine && mine.contact !== contact) return { kind: 'matric-taken', hint: maskEmail(mine.contact) };
+  if (mine && mine.contact !== contact) return { kind: 'matric-taken' };
   if (!mine && passes.some((p) => p.contact === contact)) return { kind: 'contact-taken' };
   const phone = passes.find((p) => p.device === device);
   if (phone && phone.matric !== matric) return { kind: 'phone-taken' };
@@ -36,15 +35,15 @@ export function passCheck(passes = [], { matric, contact, device }, now = Date.n
 export function passMessage(r) {
   switch (r.kind) {
     case 'matric-taken':
-      return `This matric number is already set up with ${r.hint}. Use that email. If it isn’t yours, someone has used your address: report it to ICT.`;
+      return 'This matric number is already set up with a different email. Sign in with the email you used the first time.';
+    // One sentence for both, so the screen never says whether an address is a staff account or another student's.
     case 'contact-taken':
-      return 'That contact email already belongs to another student. Use an email only you read.';
+    case 'staff':
+      return 'That email can’t hold a student pass. Use a personal email that only you read.';
     case 'phone-taken':
       return 'This phone already holds another student’s pass. One phone, one student: sign in on your own phone.';
     case 'bad-address':
       return 'That isn’t a Veritas student address.';
-    case 'staff':
-      return 'This email belongs to a staff account. Use a personal email for your student pass.';
     default:
       return 'Couldn’t sign you in. Try again.';
   }

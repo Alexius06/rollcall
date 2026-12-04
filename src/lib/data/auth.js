@@ -76,6 +76,12 @@ export async function claimStudentPass(address, move = false) {
   return studentClaim(address, move);
 }
 
+/** Supabase only: send a code to the email this student address's pass uses, without saying what it is. */
+export async function remindStudentContact(address) {
+  const { studentRemind } = await import('./remote.js');
+  return studentRemind(address.trim().toLowerCase());
+}
+
 export async function staffResetPassword(email) {
   if (BACKEND !== 'supabase') throw new Error('Password reset needs the live server. In this demo every staff password is the demo one.');
   const { staffSendReset } = await import('./remote.js');

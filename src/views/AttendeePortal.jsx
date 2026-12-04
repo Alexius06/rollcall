@@ -168,7 +168,7 @@ export default function AttendeePortal({ user, events: allEvents = [], logs = []
 
   return (
     <div className="flex min-h-[100dvh] justify-center bg-obsidian sm:items-center sm:bg-[#0E0C10] sm:py-6">
-      <div className="relative h-[100dvh] w-full max-w-[430px] overflow-hidden bg-obsidian sm:h-[min(880px,calc(100dvh-48px))] sm:rounded-[40px] sm:border sm:border-line sm:shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)]">
+      <div className="relative h-[100dvh] w-full max-w-[430px] overflow-clip bg-obsidian sm:h-[min(880px,calc(100dvh-48px))] sm:rounded-[40px] sm:border sm:border-line sm:shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)]">
         {tab === 'scan' ? (
           <ScanView
             user={user}

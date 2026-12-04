@@ -33,7 +33,7 @@ Deno.serve(async (req) => {
   if (!teaches && staff.role !== 'ict') return json({ error: 'Not your session.' }, 403);
   if (session.status !== 'live') return json({ error: 'The room is not open.' }, 409);
 
-  const bytes = crypto.getRandomValues(new Uint8Array(10));
+  const bytes = crypto.getRandomValues(new Uint8Array(8)); // 8 characters: what the typed-code box takes
   const token = Array.from(bytes, (b) => ALPHABET[b % ALPHABET.length]).join('');
   const expiresAt = new Date(Date.now() + PERIOD * 1000).toISOString();
   const { data: prev } = await admin.from('room_tokens').select('token_hash').eq('session_id', sessionId).maybeSingle();

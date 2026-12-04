@@ -10,7 +10,7 @@ import { deviceId, forgetDevice } from '../lib/device.js';
 import { MOVE_EVERY_DAYS, passCheck, passMessage } from '../lib/data/pass.js';
 import { DEMO_STAFF_PASSWORD } from '../lib/mock.js';
 import { BACKEND } from '../lib/data/backend.js';
-import { STAFF_DOMAIN, claimStudentPass, isEmail, nameProblem, setStudentName, tidyName, sendStudentCode, signInStaff, staffResetPassword, studentFromAddress, verifyStudentCode } from '../lib/data/auth.js';
+import { STAFF_DOMAIN, claimStudentPass, remindStudentContact, isEmail, nameProblem, setStudentName, tidyName, sendStudentCode, signInStaff, staffResetPassword, studentFromAddress, verifyStudentCode } from '../lib/data/auth.js';
 
 const ROLES = [
   { value: 'attendee', label: 'Student' },
@@ -117,14 +117,39 @@ function RoleSwitch({ role, onChange }) {
   );
 }
 
+const LAST_STUDENT = 'rollcall:last-student';
+function lastStudent() {
+  try {
+    return JSON.parse(localStorage.getItem(LAST_STUDENT)) ?? {};
+  } catch {
+    return {};
+  }
+}
+function forgetStudent() {
+  try {
+    localStorage.removeItem(LAST_STUDENT);
+  } catch {
+    /* ignore */
+  }
+}
+function rememberStudent(v) {
+  try {
+    localStorage.setItem(LAST_STUDENT, JSON.stringify(v));
+  } catch {
+    /* storage blocked: they type it next time */
+  }
+}
+
 function AttendeeForm({ onDone, logs, passes, onPass, notice }) {
-  const [address, setAddress] = useState('');
-  const [contact, setContact] = useState('');
+  // This phone remembers who last signed in here, so a returning student only has to ask for a code.
+  const [address, setAddress] = useState(() => lastStudent().address ?? '');
+  const [contact, setContact] = useState(() => lastStudent().contact ?? '');
   const [busy, setBusy] = useState(false);
-  const [step, setStep] = useState('form'); // form | code | move | name
+  const [step, setStep] = useState(() => (lastStudent().address ? 'returning' : 'form')); // returning | form | code | move | name
   const [move, setMove] = useState(null); // { canMoveAt }
   const [pending, setPending] = useState(null); // a new pass (local) or signed-in user (Supabase) waiting for a name
   const [error, setError] = useState(notice ?? '');
+  const [reminded, setReminded] = useState(false);
   const check = useEmailValidation(address);
   const live = diagnoseEmail(address); // instant, per-keystroke part results
   const student = live.student;
@@ -142,6 +167,12 @@ function AttendeeForm({ onDone, logs, passes, onPass, notice }) {
         : readStudentAddress(mailTo)?.kind === 'portal'
           ? 'Portal addresses don’t receive mail. Use one you read.'
           : '';
+  /** Signed in: remember the addresses on this phone, then open the app. */
+  function done(user) {
+    rememberStudent({ address: student.address, contact: needsContact ? mailTo : '', name: user?.name && user.name !== student.matric ? user.name : '' });
+    onDone(user);
+  }
+
   const ready = check.status === 'valid' && !!student && isEmail(mailTo) && !contactProblem;
 
   /** Local mode: the pass rules run here (on the server in Supabase mode). */
@@ -166,17 +197,17 @@ function AttendeeForm({ onDone, logs, passes, onPass, notice }) {
       setError(passMessage(r));
       return;
     }
-    onDone(studentFromAddress(student, mailTo, logs, passes.find((p) => p.matric === student.matric)?.name));
+    done(studentFromAddress(student, mailTo, logs, passes.find((p) => p.matric === student.matric)?.name));
   }
 
   /** The name step finished. Local mode claims the pass with it; Supabase saves it on the student row. */
   async function named(name) {
     if (BACKEND === 'local') {
       onPass({ type: 'pass/claim', pass: { ...pending.pass, name }, ts: pending.ts });
-      return onDone(studentFromAddress(student, mailTo, logs, name));
+      return done(studentFromAddress(student, mailTo, logs, name));
     }
     await setStudentName(pending.matric, name);
-    onDone({ ...pending, name, first: name.split(' ')[0] });
+    done({ ...pending, name, first: name.split(' ')[0] });
   }
 
   /** Supabase mode, after the code: claim_pass() decides on the server. */
@@ -192,7 +223,7 @@ function AttendeeForm({ onDone, logs, passes, onPass, notice }) {
         setBusy(false);
         return;
       }
-      if (r.user) return onDone(r.user);
+      if (r.user) return done(r.user);
       if (r.kind === 'other-phone') {
         setMove(r);
         setStep('move');
@@ -208,8 +239,9 @@ function AttendeeForm({ onDone, logs, passes, onPass, notice }) {
   }
 
   async function submit(e) {
-    e.preventDefault();
-    if (!ready) return;
+    e?.preventDefault();
+    const oneTap = step === 'returning' && !!student && isEmail(mailTo);
+    if (!ready && !oneTap) return;
     setBusy(true);
     setError('');
     if (BACKEND === 'local') {
@@ -229,8 +261,28 @@ function AttendeeForm({ onDone, logs, passes, onPass, notice }) {
     setBusy(false);
   }
 
+  if (step === 'returning' && student && isEmail(mailTo)) {
+    const known = lastStudent();
+    return (
+      <ReturningStep
+        name={known.name}
+        matric={student.matric}
+        mailTo={mailTo}
+        busy={busy}
+        error={error}
+        onSend={() => submit()}
+        onOther={() => {
+          forgetStudent();
+          setAddress('');
+          setContact('');
+          setError('');
+          setStep('form');
+        }}
+      />
+    );
+  }
   if (step === 'name') return <NameStep matric={student.matric} onDone={named} />;
-  if (step === 'code') return <CodeStep email={mailTo} onBack={() => setStep('form')} onVerified={() => claimRemotely()} />;
+  if (step === 'code') return <CodeStep email={mailTo} onBack={() => setStep(lastStudent().address ? 'returning' : 'form')} onVerified={() => claimRemotely()} />;
   if (step === 'move')
     return (
       <MoveStep
@@ -272,6 +324,7 @@ function AttendeeForm({ onDone, logs, passes, onPass, notice }) {
             onChange={(e) => {
               setAddress(e.target.value);
               setError('');
+              setReminded(false);
             }}
             aria-invalid={check.status === 'error'}
             aria-describedby={`${id}-feedback`}
@@ -330,6 +383,22 @@ function AttendeeForm({ onDone, logs, passes, onPass, notice }) {
           <p className={cn('mt-2 text-[13px] leading-snug', contactProblem ? 'text-madder' : 'text-dim')}>
             {contactProblem || 'Portal addresses don’t get mail, so codes and notices come here. It stays tied to your matric number.'}
           </p>
+          {reminded ? (
+            <p role="status" className="mt-2 text-[13px] leading-snug text-stone">
+              If {student.matric} already has a pass, we’ve emailed a sign-in code to the email it uses. Check your inboxes (and spam): the email says which address it went to. Then sign in with that address. Can’t open it any more? Ask ICT to reset your pass.
+            </p>
+          ) : (
+            <button
+              type="button"
+              onClick={async () => {
+                if (BACKEND === 'supabase') await remindStudentContact(student.address);
+                setReminded(true);
+              }}
+              className="mt-1.5 text-[13px] text-stone underline-offset-4 hover:text-bone hover:underline"
+            >
+              Forgot which email you used?
+            </button>
+          )}
         </m.div>
       )}
 
@@ -344,6 +413,47 @@ function AttendeeForm({ onDone, logs, passes, onPass, notice }) {
         {BACKEND === 'local' ? (busy ? 'Opening scanner' : 'Continue to scanner') : busy ? 'Sending your code' : 'Email me a sign-in code'}
       </button>
     </form>
+  );
+}
+
+/** A student who signed in on this phone before: one tap sends the code to the email they used. */
+function ReturningStep({ name, matric, mailTo, busy, error, onSend, onOther }) {
+  const initials = (name || matric)
+    .split(/[\s/]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('');
+  return (
+    <div>
+      <h1 className="font-display text-[40px] leading-[0.9] tracking-display">Welcome back</h1>
+      <p className="mt-3 text-[15px] leading-relaxed text-stone">Your pass is on this phone. Tap once and we’ll email you a sign-in code.</p>
+
+      <div className="mt-7 flex items-center gap-3.5 rounded-[20px] bg-graphite/60 p-4 ring-1 ring-inset ring-line">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-iris-800 text-[15px] font-semibold text-iris-100" aria-hidden>
+          {initials}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-[16px] font-semibold text-bone">{name || matric}</p>
+          {name && <p className="mt-0.5 text-[13px] text-stone">{matric}</p>}
+          <p className="mt-0.5 break-all text-[13px] text-stone">Code goes to {mailTo}</p>
+        </div>
+      </div>
+
+      {error && (
+        <p role="alert" className="mt-3 text-[13px] leading-snug text-madder">
+          {error}
+        </p>
+      )}
+
+      <button type="button" onClick={onSend} disabled={busy} className="btn btn-primary mt-5 w-full">
+        {busy && <Loader2 size={18} className="animate-spin" />}
+        {BACKEND === 'local' ? (busy ? 'Opening scanner' : 'Continue to scanner') : busy ? 'Sending your code' : 'Email me a sign-in code'}
+      </button>
+      <button type="button" onClick={onOther} className="mt-3 h-11 w-full rounded-full text-[14px] text-stone hover:bg-graphite hover:text-bone">
+        Not you? Use another address
+      </button>
+    </div>
   );
 }
 
@@ -445,8 +555,9 @@ function CodeStep({ email, onBack, onVerified }) {
   const ready = /^\d{6}$/.test(code);
 
   async function submit(e) {
-    e.preventDefault();
-    if (!ready) return;
+    e?.preventDefault();
+    const oneTap = step === 'returning' && !!student && isEmail(mailTo);
+    if (!ready && !oneTap) return;
     setBusy(true);
     setError('');
     try {
@@ -505,8 +616,9 @@ function HostForm({ staff, onDone }) {
   const ready = /\S+@\S+\.\S+/.test(address) && password.length >= 8;
 
   async function submit(e) {
-    e.preventDefault();
-    if (!ready) return;
+    e?.preventDefault();
+    const oneTap = step === 'returning' && !!student && isEmail(mailTo);
+    if (!ready && !oneTap) return;
     setError('');
     setInfo('');
     setBusy(true);

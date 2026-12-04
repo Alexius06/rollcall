@@ -78,6 +78,11 @@ export async function studentClaim(address, move = false) {
   return { kind: r.kind, user: studentUser(student) };
 }
 
+/** "Forgot which email?": the server sends a code to the email this matric number uses, if any. Always resolves. */
+export async function studentRemind(address) {
+  await supabase.functions.invoke('remind-contact', { body: { address } }).catch(() => {});
+}
+
 export async function studentSetName(matric, name) {
   must(await supabase.from('students').update({ name }).eq('matric', matric));
 }
