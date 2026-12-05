@@ -37,6 +37,7 @@ export async function signInStaff(email, password, staff) {
   const person = staff.find((s) => s.email === address);
   if (!person) throw new Error('This address is not in the staff directory. Ask ICT to add you.');
   if (!person.active) throw new Error('This account is switched off. Ask ICT to turn it back on.');
+  if (!DEMO_STAFF_PASSWORD) throw new Error('Demo staff sign-in is off. Set VITE_DEMO_STAFF_PASSWORD in .env.local.');
   if (password !== DEMO_STAFF_PASSWORD) throw new Error('Email or password is wrong.');
   return person;
 }

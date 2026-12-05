@@ -8,3 +8,6 @@ supabase/.branches
 
 # 29 MB demo recording; regenerate with demo-video/record-demo.mjs
 demo-video/rollcall-demo.webm
+
+# Licensed font: never in the repo. Builds fetch it (scripts/fetch-font.mjs, FONT_URL).
+src/assets/fonts/Replica-Bold.ttf

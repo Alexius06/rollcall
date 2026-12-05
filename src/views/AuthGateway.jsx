@@ -700,7 +700,7 @@ function HostForm({ staff, onDone }) {
         {busy ? 'Checking the staff directory' : 'Sign in'}
       </button>
 
-      {import.meta.env.DEV && BACKEND === 'local' && (
+      {import.meta.env.DEV && BACKEND === 'local' && DEMO_STAFF_PASSWORD && (
         <div className="mt-6 border-t border-line pt-4">
           <p className="text-[12px] text-dim">Demo accounts (development build only)</p>
           <div className="mt-2 flex flex-wrap gap-2">

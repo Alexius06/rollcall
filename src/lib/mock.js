@@ -74,8 +74,11 @@ export const STAFF = [
   { id: 'stf-ict', name: 'Kunle Adebayo', email: 'ict.attendance@veritas.edu.ng', role: 'ict', dept: 'ICT and Quality Assurance' },
 ];
 
-/** Demo-only password shared by the synthetic staff accounts above. Never ship this. */
-export const DEMO_STAFF_PASSWORD = '***REMOVED***';
+/**
+ * Local demo only: the password shared by the synthetic staff accounts above. It lives in
+ * .env.local (VITE_DEMO_STAFF_PASSWORD), never in the code. Unset = demo staff sign-in is off.
+ */
+export const DEMO_STAFF_PASSWORD = import.meta.env.VITE_DEMO_STAFF_PASSWORD || '';
 
 /** Course catalogue. One row per canonical code; `enrolled` comes from course registration. */
 export const COURSES = [

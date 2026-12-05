@@ -77,3 +77,18 @@ The student app still uses a simulated camera and GPS (step 3 of AUDIT.md). The 
 - the session's pinned location, which comes from the lecturer's "Capture current room location"
 
 That capture is saved on the session now, but its coordinates are still simulated (`src/lib/geo.js`). Until both are real, the server will correctly refuse check-ins.
+
+## Licensed font (Replica Bold)
+
+Replica Bold is licensed, so it is not in the repo (it is in `.gitignore`). Builds that don't have the file
+(Vercel) download it before `vite build` (`npm run prebuild` -> `scripts/fetch-font.mjs`) from the
+**private** Storage bucket `fonts`, through a signed URL:
+
+1. Supabase > Storage > `fonts` (private, 2 MB limit, already created): upload `Replica-Bold.ttf`.
+2. Click the file > **Get URL**, choose a long expiry (e.g. 5 years), copy the signed URL.
+3. Vercel > Project > Settings > Environment Variables: `FONT_URL` = that URL (Production and Preview).
+   It is a build-time variable only (no `VITE_` prefix), so it never reaches the browser.
+4. When the URL expires the build fails with a clear message: make a new signed URL and update `FONT_URL`.
+
+The built site serves the font to visitors as a web font, as the licence's web use allows; the repo never
+holds a copy.
