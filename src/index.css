@@ -95,21 +95,4 @@
   }
 }
 
-/*
- * Reduced motion: movement goes, fades stay. Keyframe entrances settle instantly, presses no longer
- * scale, and colour or opacity transitions keep their short timing so state changes stay legible.
- * Motion components follow the same rule through <MotionConfig reducedMotion="user"> in App.jsx.
- * `.motion-full` on <html> (dev builds, `?motion=full`) previews full motion on a machine with the setting on.
- */
-@media (prefers-reduced-motion: reduce) {
-  html:not(.motion-full) *,
-  html:not(.motion-full) *::before,
-  html:not(.motion-full) *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-  html:not(.motion-full) .btn:active {
-    transform: none !important;
-  }
-}
+/* Motion is always on (owner decision): no reduced-motion override here or in App.jsx (FULL_MOTION). */

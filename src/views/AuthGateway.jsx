@@ -47,14 +47,22 @@ export default function AuthGateway({ staff = [], logs = [], passes = [], onPass
         <Wordmark className="mb-8 lg:hidden" />
         <Reveal i={1} className="w-full max-w-[440px]">
           <RoleSwitch role={role} onChange={setRole} />
-          <div key={role} className="card mt-4 animate-fade p-6 sm:p-8">
-            {role === 'attendee' ? (
-              <AttendeeForm onDone={(user) => onSignIn({ role: 'student', user })} logs={logs} passes={passes} onPass={onPass} notice={notice} />
-            ) : (
-              <HostForm staff={staff} onDone={(person) => onSignIn({ role: person.role, user: person })} />
-            )}
+          {/* Both forms stay mounted, so switching Student/Staff never loses a step (a code on its way, a
+              half-typed address). The hidden one is display:none, so browsers don't autofill into it. */}
+          <div className={cn('card mt-4 animate-fade p-6 sm:p-8', role !== 'attendee' && 'hidden')}>
+            <AttendeeForm onDone={(user) => onSignIn({ role: 'student', user })} logs={logs} passes={passes} onPass={onPass} notice={notice} />
+          </div>
+          <div className={cn('card mt-4 animate-fade p-6 sm:p-8', role !== 'host' && 'hidden')}>
+            <HostForm staff={staff} onDone={(person) => onSignIn({ role: person.role, user: person })} />
           </div>
           <p className="mt-6 text-center text-[13px] text-dim">Veritas University Abuja</p>
+          {BACKEND === 'local' && import.meta.env.PROD && !import.meta.env.VITE_DEMO_STAFF_PASSWORD && (
+            // A deployed build with no Supabase keys silently becomes the local demo: say so, so nobody
+            // mistakes it for the real service (staff sign-in and password resets can't work here).
+            <p role="alert" className="mt-3 rounded-2xl border border-signal/40 p-3 text-center text-[13px] leading-snug text-bone">
+              This build isn’t connected to the RollCall server. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in the hosting settings, then deploy again.
+            </p>
+          )}
           {BACKEND === 'local' && (
             <p className="mt-2 text-center text-[12px] text-dim">
               Demo mode: records are saved in this browser only.{' '}
@@ -314,9 +322,12 @@ function AttendeeForm({ onDone, logs, passes, onPass, notice }) {
           <GraduationCap size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-dim" aria-hidden />
           <input
             id={`${id}-email`}
-            type="email"
+            name="student-address"
+            type="text"
             inputMode="email"
-            autoComplete="username"
+            autoComplete="off"
+            data-1p-ignore
+            data-lpignore="true"
             autoCapitalize="none"
             spellCheck={false}
             placeholder="vug/sen/22/7311@nas.veritas.edu.ng"
@@ -366,6 +377,7 @@ function AttendeeForm({ onDone, logs, passes, onPass, notice }) {
             <Mail size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-dim" aria-hidden />
             <input
               id={`${id}-contact`}
+              name="email"
               type="email"
               inputMode="email"
               autoComplete="email"
@@ -662,7 +674,7 @@ function HostForm({ staff, onDone }) {
           </label>
           <div className="relative">
             <Mail size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-dim" aria-hidden />
-            <input id={`${id}-email`} type="email" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder={`name${STAFF_DOMAIN}`} value={email} onChange={(e) => { setEmail(e.target.value); setError(''); }} className="input pl-10" />
+            <input id={`${id}-email`} name="username" type="email" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder={`name${STAFF_DOMAIN}`} value={email} onChange={(e) => { setEmail(e.target.value); setError(''); }} className="input pl-10" />
           </div>
         </div>
 
@@ -677,7 +689,7 @@ function HostForm({ staff, onDone }) {
           </div>
           <div className="relative">
             <Lock size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-dim" aria-hidden />
-            <input id={`${id}-pw`} type={show ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => { setPassword(e.target.value); setError(''); }} className="input pl-10 pr-12" />
+            <input id={`${id}-pw`} name="password" type={show ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => { setPassword(e.target.value); setError(''); }} className="input pl-10 pr-12" />
             <button
               type="button"
               onClick={() => setShow((s) => !s)}

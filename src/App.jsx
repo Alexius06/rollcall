@@ -32,9 +32,8 @@ export const ACCESS = {
 };
 const HOME = { student: 'attendee', host: 'host', ict: 'oversight' };
 
-/** Follow the OS reduced-motion setting. Development builds accept `?motion=full` to review the full motion on a machine that has it switched on. */
-const REDUCED_MOTION = import.meta.env.DEV && new URLSearchParams(window.location.search).get('motion') === 'full' ? 'never' : 'user';
-if (REDUCED_MOTION === 'never') document.documentElement.classList.add('motion-full');
+/** Motion is always on (owner decision, Dec 2026): it ignores the OS reduced-motion setting and takes no URL parameter. */
+const FULL_MOTION = true;
 
 /** Local mode keeps you signed in across a refresh (this tab only). Supabase keeps its own session. */
 const SESSION_KEY = 'rollcall:session';
@@ -285,7 +284,7 @@ export default function App() {
   return (
     // LazyMotion + `m`: the animation engine (domMax: drag for sheets, layout for sliding pills) loads as its own chunk.
     <LazyMotion features={loadMotionFeatures} strict>
-      <MotionConfig reducedMotion={REDUCED_MOTION}>
+      <MotionConfig reducedMotion={FULL_MOTION ? 'never' : 'user'}>
         {/* initial stays on: with it off, Motion also skips every Reveal inside the first screen, so a fresh load arrived with no entrance. */}
         <AnimatePresence mode="wait">
           <m.div key={screenKey} variants={viewVariants} initial="hidden" animate="show" exit="exit">

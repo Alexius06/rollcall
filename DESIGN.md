@@ -332,7 +332,7 @@ Less motion, executed well. Every value lives in `src/lib/motion.js`; Tailwind m
 - **Sheets** rise from the bottom edge and can be dragged down by the handle to close. Drawers travel 32 px.
 - **Two slow pulses, and only these loop**: the Live glyph's core breathes out to its ring (2.8 s, from 50% opacity), and a halo grows 8% behind the Check in disc while it is ready (3.6 s, from 32% opacity). Each rests between beats. Values in `PULSE`.
 - **Never**: other looping or attention-seeking motion, count-up numbers, animated width or height, rotation, bounce. One moving thing at a time.
-- **Reduced motion**: Motion keeps the fade and the focus-in and drops movement (`MotionConfig reducedMotion="user"`); the pulses stop, CSS keyframes settle instantly and presses stop scaling. Dev builds accept `?motion=full` to preview full motion (Motion and CSS) on a machine with the setting on.
+- **Reduced motion**: not honoured, by owner decision (Dec 2026). Motion is always on: `FULL_MOTION = true` in App.jsx sets `MotionConfig reducedMotion="never"`, and index.css has no `prefers-reduced-motion` override, so springs, pulses, keyframes and presses run the same on every device. No URL parameter changes this.
 
 ## Do's and Don'ts
 
